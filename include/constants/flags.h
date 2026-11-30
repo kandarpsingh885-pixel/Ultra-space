@@ -51,9 +51,9 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+#define FLAG_ULTRA_BLACKOUT_DRILL_DONE    0x20 // Ultra Space: blackout drill finished
+#define FLAG_ULTRA_SHADOW_SEEN    0x21 // Ultra Space: saw the figure in the alley
+#define FLAG_ULTRA_BIODOME_OPEN    0x22 // Ultra Space: Biodome keeper let you in
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag

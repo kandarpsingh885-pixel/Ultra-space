@@ -1541,3 +1541,26 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+// ---- Ultra Space: dark city tilesets ----
+const struct Tileset gTileset_UltraCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_UltraCity,
+    .palettes = gTilesetPalettes_UltraCity,
+    .metatiles = gMetatiles_UltraCity,
+    .metatileAttributes = gMetatileAttributes_UltraCity,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_UltraCityBuildings =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_UltraCityBuildings,
+    .palettes = gTilesetPalettes_UltraCityBuildings,
+    .metatiles = gMetatiles_UltraCityBuildings,
+    .metatileAttributes = gMetatileAttributes_UltraCityBuildings,
+    .callback = NULL,
+};

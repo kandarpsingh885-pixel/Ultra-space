@@ -1107,7 +1107,10 @@ bool32 Overworld_IsBikingAllowed(void)
 // Flash level of 8 is fully black
 void SetDefaultFlashLevel(void)
 {
-    if (!gMapHeader.cave)
+    extern const struct Tileset gTileset_UltraCity; // Ultra Space: lights come back after the blackout drill
+    if (gMapHeader.cave && gMapHeader.mapLayout->primaryTileset == &gTileset_UltraCity && FlagGet(FLAG_ULTRA_BLACKOUT_DRILL_DONE))
+        gSaveBlock1Ptr->flashLevel = 0;
+    else if (!gMapHeader.cave)
         gSaveBlock1Ptr->flashLevel = 0;
     else if (FlagGet(FLAG_SYS_USE_FLASH))
         gSaveBlock1Ptr->flashLevel = 1;
@@ -1780,6 +1783,9 @@ void UpdateTimeOfDay(bool32 updateBlend)
 // Whether a map type is naturally lit/outside
 bool32 MapHasNaturalLight(enum MapType mapType)
 {
+    extern const struct Tileset gTileset_UltraCity; // Ultra Space: permanent twilight
+    if (gMapHeader.mapLayout != NULL && gMapHeader.mapLayout->primaryTileset == &gTileset_UltraCity)
+        return FALSE;
     return (OW_ENABLE_DNS
          && (mapType == MAP_TYPE_TOWN
           || mapType == MAP_TYPE_CITY

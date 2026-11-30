@@ -408,3 +408,9 @@ const u16 gMetatiles_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_
 const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatile_attributes.bin");
 
 #endif // IS_FRLG
+
+// ---- Ultra Space: dark city tilesets ----
+const u16 gMetatiles_UltraCity[] = INCBIN_U16("data/tilesets/primary/ultra_city/metatiles.bin");
+const u16 gMetatileAttributes_UltraCity[] = INCBIN_U16("data/tilesets/primary/ultra_city/metatile_attributes.bin");
+const u16 gMetatiles_UltraCityBuildings[] = INCBIN_U16("data/tilesets/secondary/ultra_city_buildings/metatiles.bin");
+const u16 gMetatileAttributes_UltraCityBuildings[] = INCBIN_U16("data/tilesets/secondary/ultra_city_buildings/metatile_attributes.bin");

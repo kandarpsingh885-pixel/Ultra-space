@@ -3038,3 +3038,48 @@ const u16 ALIGNED(4) gTilesetPalettes_General_Frlg[][16] =
 const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/general_frlg/tiles.png", ".4bpp.smol");
 
 #endif // IS_FRLG
+
+// ---- Ultra Space: dark city tilesets ----
+const u32 gTilesetTiles_UltraCity[] = INCGFX_U32("data/tilesets/primary/ultra_city/tiles.png", ".4bpp.smol");
+
+const u16 ALIGNED(4) gTilesetPalettes_UltraCity[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/ultra_city/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_UltraCityBuildings[] = INCGFX_U32("data/tilesets/secondary/ultra_city_buildings/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_UltraCityBuildings[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ultra_city_buildings/palettes/15.pal", ".gbapal"),
+};

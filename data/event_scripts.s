@@ -1738,3 +1738,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
+
+	.include "data/maps/UltraMegalopolis/scripts.inc"
+	.include "data/maps/UltraMegalopolis_RiftHub/scripts.inc"
+	.include "data/maps/UltraMegalopolis_ReconHQ/scripts.inc"
+	.include "data/maps/UltraMegalopolis_Apartment/scripts.inc"
