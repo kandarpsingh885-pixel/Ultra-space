@@ -41,6 +41,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "UltraMegalopolis_EventScript_BiodomeKeeper",
       "flag": "FLAG_ULTRA_BIODOME_OPEN"
+    },
+    {
+      "local_id": "LOCALID_DULSE",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_2",
+      "x": 16,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "UltraMegalopolis_EventScript_Dulse",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -107,6 +121,33 @@
       "var": "VAR_TEMP_1",
       "var_value": "0",
       "script": "UltraMegalopolis_EventScript_ShadowTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_ULTRA_STORY",
+      "var_value": "1",
+      "script": "UltraMegalopolis_EventScript_RiftEvent"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_ULTRA_STORY",
+      "var_value": "1",
+      "script": "UltraMegalopolis_EventScript_RiftEvent"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_ULTRA_STORY",
+      "var_value": "1",
+      "script": "UltraMegalopolis_EventScript_RiftEvent"
     }
   ],
   "bg_events": [

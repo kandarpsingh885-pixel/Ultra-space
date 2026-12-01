@@ -1,10 +1,16 @@
 UltraMegalopolis_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, UltraMegalopolis_OnFrame
 	.byte 0
+
+UltraMegalopolis_OnFrame:
+	map_script_2 VAR_ULTRA_STORY, 2, UltraMegalopolis_EventScript_AfterRift
+	.2byte 0
 
 @ ---------------- Blackout drill (darkness circle until power is restored)
 UltraMegalopolis_EventScript_DrillPanel::
 	lockall
 	goto_if_set FLAG_ULTRA_BLACKOUT_DRILL_DONE, UltraMegalopolis_EventScript_DrillPanelDone
+	goto_if_lt VAR_ULTRA_STORY, 2, UltraMegalopolis_EventScript_DrillPanelLocked
 	msgbox UltraMegalopolis_Text_DrillPanel, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, UltraMegalopolis_EventScript_DrillPanelEnd
 	setflag FLAG_ULTRA_BLACKOUT_DRILL_DONE
@@ -15,11 +21,85 @@ UltraMegalopolis_EventScript_DrillPanel::
 	releaseall
 	end
 
+UltraMegalopolis_EventScript_DrillPanelLocked::
+	msgbox UltraMegalopolis_Text_DrillPanelLocked, MSGBOX_DEFAULT
+	releaseall
+	end
+
 UltraMegalopolis_EventScript_DrillPanelDone::
 	msgbox UltraMegalopolis_Text_DrillPanelDone, MSGBOX_DEFAULT
 UltraMegalopolis_EventScript_DrillPanelEnd::
 	releaseall
 	end
+
+@ ---------------- OPENING: something comes through the rift
+UltraMegalopolis_EventScript_RiftEvent::
+	lockall
+	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_PlayerUp2
+	waitmovement 0
+	playse SE_THUNDER
+	waitse
+	msgbox UltraMegalopolis_Text_RiftFlare, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_ELGYEM, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox UltraMegalopolis_Text_SomethingThere, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_DULSE, UltraMegalopolis_Movement_Exclaim
+	waitmovement 0
+	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_FaceLeft
+	waitmovement 0
+	msgbox UltraMegalopolis_Text_DulseCatch, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SYS_POKEMON_GET
+	fadescreen FADE_TO_BLACK
+	special ChooseStarter
+	msgbox UltraMegalopolis_Text_DulseAfterBattle, MSGBOX_DEFAULT
+	special HealPlayerParty
+	setflag FLAG_ULTRA_BLACKOUT_DRILL_DONE
+	setvar VAR_ULTRA_STORY, 2
+	msgbox UltraMegalopolis_Text_DulsePower, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_ULTRA_MEGALOPOLIS, 20, 14
+	waitstate
+	releaseall
+	end
+
+UltraMegalopolis_EventScript_AfterRift::
+	lockall
+	applymovement LOCALID_DULSE, UltraMegalopolis_Movement_Exclaim
+	waitmovement 0
+	msgbox UltraMegalopolis_Text_DulseReport, MSGBOX_DEFAULT
+	setvar VAR_ULTRA_STORY, 3
+	releaseall
+	end
+
+UltraMegalopolis_EventScript_Dulse::
+	lock
+	faceplayer
+	goto_if_ge VAR_ULTRA_STORY, 4, UltraMegalopolis_EventScript_DulseLater
+	msgbox UltraMegalopolis_Text_DulseReport, MSGBOX_DEFAULT
+	release
+	end
+
+UltraMegalopolis_EventScript_DulseLater::
+	msgbox UltraMegalopolis_Text_DulseLater, MSGBOX_DEFAULT
+	release
+	end
+
+UltraMegalopolis_Movement_PlayerUp2:
+	walk_up
+	walk_up
+	step_end
+
+UltraMegalopolis_Movement_FaceLeft:
+	face_left
+	step_end
+
+UltraMegalopolis_Movement_Exclaim:
+	emote_exclamation_mark
+	step_end
 
 @ ---------------- Sealed districts
 UltraMegalopolis_EventScript_SealedWest::
@@ -218,3 +298,43 @@ UltraMegalopolis_Text_BiodomeKeeperYes:
 	.string "Go on in. Wild specimens live in\n"
 	.string "the tall grass. Try catching one!\p"
 	.string "Just don't step on the flowers.$"
+
+UltraMegalopolis_Text_DrillPanelLocked:
+	.string "BLACKOUT DRILL IN PROGRESS.\n"
+	.string "Recon override required.$"
+
+UltraMegalopolis_Text_RiftFlare:
+	.string "Above the Spire, the Rift Gate\n"
+	.string "flares a sickly purple...$"
+
+UltraMegalopolis_Text_SomethingThere:
+	.string "Something dropped out of the rift!\n"
+	.string "It's skittering across the deck!$"
+
+UltraMegalopolis_Text_DulseCatch:
+	.string "DULSE: Recruit! Over here!\p"
+	.string "That thing came through the gate\n"
+	.string "with the power down. No shielding!\p"
+	.string "My hands are full with the panel.\n"
+	.string "Take this case and pick a partner!$"
+
+UltraMegalopolis_Text_DulseAfterBattle:
+	.string "DULSE: It fled back into the rift.\p"
+	.string "Not bad for your first day.\n"
+	.string "Let me patch your partner up.$"
+
+UltraMegalopolis_Text_DulsePower:
+	.string "DULSE: Override accepted.\n"
+	.string "Restoring light to the city...$"
+
+UltraMegalopolis_Text_DulseReport:
+	.string "DULSE: The drill's over, {PLAYER}.\p"
+	.string "Report to RECON HQ, the big\n"
+	.string "building to the northwest.\p"
+	.string "ZOSSIE will want to hear about\n"
+	.string "what came through that gate.$"
+
+UltraMegalopolis_Text_DulseLater:
+	.string "DULSE: The gate's calibrating.\p"
+	.string "When ZOSSIE gives the word, you go\n"
+	.string "through. Until then, train hard.$"
