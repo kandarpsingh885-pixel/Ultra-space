@@ -3,14 +3,14 @@ UltraMegalopolis_MapScripts::
 	.byte 0
 
 UltraMegalopolis_OnFrame:
-	map_script_2 VAR_ULTRA_STORY, 2, UltraMegalopolis_EventScript_AfterRift
+	map_script_2 VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_AfterRift
 	.2byte 0
 
 @ ---------------- Blackout drill (darkness circle until power is restored)
 UltraMegalopolis_EventScript_DrillPanel::
 	lockall
 	goto_if_set FLAG_ULTRA_BLACKOUT_DRILL_DONE, UltraMegalopolis_EventScript_DrillPanelDone
-	goto_if_lt VAR_ULTRA_STORY, 2, UltraMegalopolis_EventScript_DrillPanelLocked
+	goto_if_lt VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_DrillPanelLocked
 	msgbox UltraMegalopolis_Text_DrillPanel, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, UltraMegalopolis_EventScript_DrillPanelEnd
 	setflag FLAG_ULTRA_BLACKOUT_DRILL_DONE
@@ -37,6 +37,10 @@ UltraMegalopolis_EventScript_RiftEvent::
 	lockall
 	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_PlayerUp2
 	waitmovement 0
+	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_FaceLeft
+	waitmovement 0
+	msgbox UltraMegalopolis_Text_DulseExamDone, MSGBOX_DEFAULT
+	closemessage
 	playse SE_THUNDER
 	waitse
 	msgbox UltraMegalopolis_Text_RiftFlare, MSGBOX_DEFAULT
@@ -58,7 +62,7 @@ UltraMegalopolis_EventScript_RiftEvent::
 	msgbox UltraMegalopolis_Text_DulseAfterBattle, MSGBOX_DEFAULT
 	special HealPlayerParty
 	setflag FLAG_ULTRA_BLACKOUT_DRILL_DONE
-	setvar VAR_ULTRA_STORY, 2
+	setvar VAR_ULTRA_STORY, 5
 	msgbox UltraMegalopolis_Text_DulsePower, MSGBOX_DEFAULT
 	closemessage
 	warp MAP_ULTRA_MEGALOPOLIS, 20, 14
@@ -71,15 +75,21 @@ UltraMegalopolis_EventScript_AfterRift::
 	applymovement LOCALID_DULSE, UltraMegalopolis_Movement_Exclaim
 	waitmovement 0
 	msgbox UltraMegalopolis_Text_DulseReport, MSGBOX_DEFAULT
-	setvar VAR_ULTRA_STORY, 3
+	setvar VAR_ULTRA_STORY, 6
 	releaseall
 	end
 
 UltraMegalopolis_EventScript_Dulse::
 	lock
 	faceplayer
-	goto_if_ge VAR_ULTRA_STORY, 4, UltraMegalopolis_EventScript_DulseLater
+	goto_if_ge VAR_ULTRA_STORY, 7, UltraMegalopolis_EventScript_DulseLater
+	goto_if_lt VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_DulseExam
 	msgbox UltraMegalopolis_Text_DulseReport, MSGBOX_DEFAULT
+	release
+	end
+
+UltraMegalopolis_EventScript_DulseExam::
+	msgbox UltraMegalopolis_Text_DulseExamReminder, MSGBOX_DEFAULT
 	release
 	end
 
@@ -101,16 +111,132 @@ UltraMegalopolis_Movement_Exclaim:
 	emote_exclamation_mark
 	step_end
 
+@ ---------------- OPENING: the Recon exam (3 relays at the district gates)
+UltraMegalopolis_EventScript_ExamBriefing::
+	lockall
+	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_PlayerUp2
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_DULSE, UltraMegalopolis_Movement_Exclaim
+	waitmovement 0
+	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_FaceLeft
+	waitmovement 0
+	msgbox UltraMegalopolis_Text_DulseBriefing, MSGBOX_DEFAULT
+	setvar VAR_ULTRA_STORY, 3
+	releaseall
+	end
+
+UltraMegalopolis_EventScript_RelayWest::
+	lockall
+	goto_if_set FLAG_ULTRA_RELAY_WEST, UltraMegalopolis_EventScript_RelayAlready
+	msgbox UltraMegalopolis_Text_RelayWest, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, UltraMegalopolis_EventScript_RelayLeave
+	playse SE_SWITCH
+	waitse
+	setflag FLAG_ULTRA_RELAY_WEST
+	msgbox UltraMegalopolis_Text_RelayWestOn, MSGBOX_DEFAULT
+	goto UltraMegalopolis_EventScript_RelayCheck
+
+UltraMegalopolis_EventScript_RelayEast::
+	lockall
+	goto_if_set FLAG_ULTRA_RELAY_EAST, UltraMegalopolis_EventScript_RelayAlready
+	msgbox UltraMegalopolis_Text_RelayEast, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, UltraMegalopolis_EventScript_RelayLeave
+	playse SE_SWITCH
+	waitse
+	setflag FLAG_ULTRA_RELAY_EAST
+	msgbox UltraMegalopolis_Text_RelayEastOn, MSGBOX_DEFAULT
+	goto UltraMegalopolis_EventScript_RelayCheck
+
+UltraMegalopolis_EventScript_RelaySouth::
+	lockall
+	goto_if_set FLAG_ULTRA_RELAY_SOUTH, UltraMegalopolis_EventScript_RelayAlready
+	msgbox UltraMegalopolis_Text_RelaySouth, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, UltraMegalopolis_EventScript_RelayLeave
+	playse SE_SWITCH
+	waitse
+	setflag FLAG_ULTRA_RELAY_SOUTH
+	msgbox UltraMegalopolis_Text_RelaySouthOn, MSGBOX_DEFAULT
+	goto UltraMegalopolis_EventScript_RelayCheck
+
+UltraMegalopolis_EventScript_RelayCheck::
+	goto_if_unset FLAG_ULTRA_RELAY_WEST, UltraMegalopolis_EventScript_RelayMore
+	goto_if_unset FLAG_ULTRA_RELAY_EAST, UltraMegalopolis_EventScript_RelayMore
+	goto_if_unset FLAG_ULTRA_RELAY_SOUTH, UltraMegalopolis_EventScript_RelayMore
+	playse SE_SUCCESS
+	waitse
+	msgbox UltraMegalopolis_Text_RelaysAll, MSGBOX_DEFAULT
+	setvar VAR_ULTRA_STORY, 4
+	releaseall
+	end
+
+UltraMegalopolis_EventScript_RelayMore::
+	msgbox UltraMegalopolis_Text_RelayMore, MSGBOX_DEFAULT
+	releaseall
+	end
+
+UltraMegalopolis_EventScript_RelayAlready::
+	msgbox UltraMegalopolis_Text_RelayAlready, MSGBOX_DEFAULT
+	releaseall
+	end
+
+UltraMegalopolis_EventScript_RelayLeave::
+	releaseall
+	end
+
+@ ---------------- People caught in the dark
+UltraMegalopolis_EventScript_LostGirl::
+	lock
+	faceplayer
+	goto_if_set FLAG_ULTRA_BLACKOUT_DRILL_DONE, UltraMegalopolis_EventScript_LostGirlLit
+	msgbox UltraMegalopolis_Text_LostGirl, MSGBOX_DEFAULT
+	release
+	end
+
+UltraMegalopolis_EventScript_LostGirlLit::
+	msgbox UltraMegalopolis_Text_LostGirlLit, MSGBOX_DEFAULT
+	release
+	end
+
+UltraMegalopolis_EventScript_RationWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_ULTRA_BLACKOUT_DRILL_DONE, UltraMegalopolis_EventScript_RationWomanLit
+	msgbox UltraMegalopolis_Text_RationWoman, MSGBOX_DEFAULT
+	release
+	end
+
+UltraMegalopolis_EventScript_RationWomanLit::
+	msgbox UltraMegalopolis_Text_RationWomanLit, MSGBOX_DEFAULT
+	release
+	end
+
+UltraMegalopolis_EventScript_WestOldMan::
+	lock
+	faceplayer
+	goto_if_set FLAG_ULTRA_BLACKOUT_DRILL_DONE, UltraMegalopolis_EventScript_WestOldManLit
+	msgbox UltraMegalopolis_Text_WestOldMan, MSGBOX_DEFAULT
+	release
+	end
+
+UltraMegalopolis_EventScript_WestOldManLit::
+	msgbox UltraMegalopolis_Text_WestOldManLit, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---------------- Sealed districts
 UltraMegalopolis_EventScript_SealedWest::
+	goto_if_eq VAR_ULTRA_STORY, 3, UltraMegalopolis_EventScript_RelayWest
 	msgbox UltraMegalopolis_Text_SealedWest, MSGBOX_SIGN
 	end
 
 UltraMegalopolis_EventScript_SealedEast::
+	goto_if_eq VAR_ULTRA_STORY, 3, UltraMegalopolis_EventScript_RelayEast
 	msgbox UltraMegalopolis_Text_SealedEast, MSGBOX_SIGN
 	end
 
 UltraMegalopolis_EventScript_SealedSouth::
+	goto_if_eq VAR_ULTRA_STORY, 3, UltraMegalopolis_EventScript_RelaySouth
 	msgbox UltraMegalopolis_Text_SealedSouth, MSGBOX_SIGN
 	end
 
@@ -338,3 +464,114 @@ UltraMegalopolis_Text_DulseLater:
 	.string "DULSE: The gate's calibrating.\p"
 	.string "When ZOSSIE gives the word, you go\n"
 	.string "through. Until then, train hard.$"
+
+UltraMegalopolis_Text_DulseBriefing:
+	.string "DULSE: There you are, recruit.\n"
+	.string "Welcome to your RECON EXAM.\p"
+	.string "The blackout cut power to the\n"
+	.string "three district gates.\p"
+	.string "WEST, EAST and SOUTH. Each gate\n"
+	.string "has a dead POWER RELAY.\p"
+	.string "Find them in the dark and bring\n"
+	.string "them back online.\p"
+	.string "No partner. No light. Just you.\p"
+	.string "Out there, that's how it is on\n"
+	.string "most worlds. Get used to it.\p"
+	.string "Report back here when all three\n"
+	.string "relays are running. Go!$"
+
+UltraMegalopolis_Text_DulseExamReminder:
+	.string "DULSE: Three relays, recruit.\n"
+	.string "WEST, EAST and SOUTH gates.\p"
+	.string "Then report back to me.$"
+
+UltraMegalopolis_Text_DulseExamDone:
+	.string "DULSE: All three relays online.\n"
+	.string "Not bad, {PLAYER}. Not bad at all.\p"
+	.string "Linking them to the SPIRE now.\n"
+	.string "Stand clear of the--$"
+
+UltraMegalopolis_Text_RelayWest:
+	.string "WEST GATE POWER RELAY\n"
+	.string "Status: OFFLINE.\p"
+	.string "Somewhere behind the BIODOME\n"
+	.string "fence, leaves rustle in the dark.\p"
+	.string "Reroute power to the relay?$"
+
+UltraMegalopolis_Text_RelayWestOn:
+	.string "...click. Click. CLICK.\p"
+	.string "WEST RELAY: ONLINE.$"
+
+UltraMegalopolis_Text_RelayEast:
+	.string "EAST GATE POWER RELAY\n"
+	.string "Status: OFFLINE.\p"
+	.string "From the LOWER WARD alleys,\n"
+	.string "you hear slow footsteps...\p"
+	.string "Reroute power to the relay?$"
+
+UltraMegalopolis_Text_RelayEastOn:
+	.string "...click. Click. CLICK.\p"
+	.string "EAST RELAY: ONLINE.$"
+
+UltraMegalopolis_Text_RelaySouth:
+	.string "SOUTH GATE POWER RELAY\n"
+	.string "Status: OFFLINE.\p"
+	.string "The MARKET ARCADE shutters\n"
+	.string "rattle in a wind from nowhere.\p"
+	.string "Reroute power to the relay?$"
+
+UltraMegalopolis_Text_RelaySouthOn:
+	.string "...click. Click. CLICK.\p"
+	.string "SOUTH RELAY: ONLINE.$"
+
+UltraMegalopolis_Text_RelayMore:
+	.string "The lamps nearby flicker on...\n"
+	.string "and die again.\p"
+	.string "The SPIRE needs every relay.\n"
+	.string "Find the others.$"
+
+UltraMegalopolis_Text_RelaysAll:
+	.string "ALL RELAYS ONLINE.\n"
+	.string "AWAITING SPIRE LINK.\p"
+	.string "Report back to DULSE\n"
+	.string "on the SPIRE DECK!$"
+
+UltraMegalopolis_Text_RelayAlready:
+	.string "This relay is already online.$"
+
+UltraMegalopolis_Text_LostGirl:
+	.string "I'm not scared of the dark.\p"
+	.string "...Okay, a little.\p"
+	.string "Mommy says the lights come back\n"
+	.string "when the RECON fix them.\p"
+	.string "Are you a RECON? Then hurry!$"
+
+UltraMegalopolis_Text_LostGirlLit:
+	.string "The lights are back!\n"
+	.string "You did it, RECON!$"
+
+UltraMegalopolis_Text_RationWoman:
+	.string "They shut the depot the second\n"
+	.string "the sirens went off.\p"
+	.string "Two hours of light a day, and\n"
+	.string "now they take that too...\p"
+	.string "The SOUTH gate relay is past the\n"
+	.string "stairs, by the old ARCADE. Go on.$"
+
+UltraMegalopolis_Text_RationWomanLit:
+	.string "The depot's opening again.\n"
+	.string "Thank goodness.$"
+
+UltraMegalopolis_Text_WestOldMan:
+	.string "Looking for the WEST relay?\n"
+	.string "It's right there, at the gate.\p"
+	.string "In my day, the gates were open.\n"
+	.string "We'd walk all the way to the\l"
+	.string "GLASS FIELDS and back.\p"
+	.string "Now they're sealed, and the kids\n"
+	.string "don't even know what's out there.$"
+
+UltraMegalopolis_Text_WestOldManLit:
+	.string "Light again. For now.\p"
+	.string "Your father used to fix those\n"
+	.string "relays too, you know. Fine man.$"

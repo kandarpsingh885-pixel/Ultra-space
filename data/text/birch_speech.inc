@@ -47,8 +47,7 @@ gText_Birch_YourePlayer::
 
 gText_Birch_AreYouReady::
 	.string "Get some sleep, {PLAYER}.\p"
-	.string "Tomorrow, the BLACKOUT DRILL\n"
-	.string "begins.\p"
-	.string "When the lights go out...\n"
-	.string "stay close to the SPIRE.\p"
+	.string "Tomorrow is your RECON EXAM.\n"
+	.string "The BLACKOUT DRILL begins at dawn.\p"
+	.string "...Sweet dreams, recruit.\p"
 	.string "$"

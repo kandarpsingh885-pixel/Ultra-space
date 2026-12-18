@@ -3,11 +3,13 @@ UltraMegalopolis_Apartment_MapScripts::
 	.byte 0
 
 UltraMegalopolis_Apartment_OnFrame:
-	map_script_2 VAR_ULTRA_STORY, 0, UltraMegalopolis_Apartment_EventScript_WakeUp
+	map_script_2 VAR_ULTRA_STORY, 1, UltraMegalopolis_Apartment_EventScript_WakeUp
 	.2byte 0
 
 UltraMegalopolis_Apartment_EventScript_WakeUp::
 	lockall
+	msgbox UltraMegalopolis_Apartment_Text_YearsLater, MSGBOX_DEFAULT
+	closemessage
 	delay 30
 	applymovement LOCALID_APT_MOM, UltraMegalopolis_Apartment_Movement_MomWalk
 	waitmovement 0
@@ -16,14 +18,14 @@ UltraMegalopolis_Apartment_EventScript_WakeUp::
 	msgbox UltraMegalopolis_Apartment_Text_WakeUp, MSGBOX_DEFAULT
 	setflag FLAG_SYS_B_DASH
 	msgbox UltraMegalopolis_Apartment_Text_Boots, MSGBOX_DEFAULT
-	setvar VAR_ULTRA_STORY, 1
+	setvar VAR_ULTRA_STORY, 2
 	releaseall
 	end
 
 UltraMegalopolis_Apartment_EventScript_Mom::
 	lock
 	faceplayer
-	goto_if_ge VAR_ULTRA_STORY, 2, UltraMegalopolis_Apartment_EventScript_MomProud
+	goto_if_ge VAR_ULTRA_STORY, 5, UltraMegalopolis_Apartment_EventScript_MomProud
 	msgbox UltraMegalopolis_Apartment_Text_MomGo, MSGBOX_DEFAULT
 	release
 	end
@@ -43,15 +45,18 @@ UltraMegalopolis_Apartment_Movement_FaceDown:
 	step_end
 
 UltraMegalopolis_Apartment_Text_WakeUp:
-	.string "LUMA: {PLAYER}, you're awake!\p"
-	.string "The sirens went off. It's the\n"
-	.string "BLACKOUT DRILL again.\p"
-	.string "They cut the power to the whole\n"
-	.string "city to save light for the Spire.\p"
-	.string "You're a Recon recruit now, so you\n"
-	.string "have to report to the SPIRE DECK.\p"
-	.string "Go up the big stairs north of the\n"
-	.string "plaza. Stay close to the lamps.$"
+	.string "LUMA: {PLAYER}! You're up.\n"
+	.string "Bad dream again?\p"
+	.string "...It's that night, isn't it.\n"
+	.string "I still dream about it too.\p"
+	.string "But not today. Today is your\n"
+	.string "RECON EXAM!\p"
+	.string "The BLACKOUT DRILL starts any\n"
+	.string "minute. They'll cut the power to\l"
+	.string "the whole city.\p"
+	.string "DULSE wants you on the SPIRE DECK.\n"
+	.string "Up the grand stairs, north of\l"
+	.string "the plaza.$"
 
 UltraMegalopolis_Apartment_Text_Boots:
 	.string "LUMA: Oh! Take these.\n"
@@ -69,3 +74,6 @@ UltraMegalopolis_Apartment_Text_MomProud:
 	.string "rift and you fought it off?\p"
 	.string "...You really are your father's\n"
 	.string "child. Rest up a moment.$"
+
+UltraMegalopolis_Apartment_Text_YearsLater:
+	.string "...Ten years later.$"

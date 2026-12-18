@@ -3,7 +3,7 @@ UltraMegalopolis_ReconHQ_MapScripts::
 	.byte 0
 
 UltraMegalopolis_ReconHQ_OnFrame:
-	map_script_2 VAR_ULTRA_STORY, 3, UltraMegalopolis_ReconHQ_EventScript_Briefing
+	map_script_2 VAR_ULTRA_STORY, 6, UltraMegalopolis_ReconHQ_EventScript_Briefing
 	.2byte 0
 
 UltraMegalopolis_ReconHQ_EventScript_Briefing::
@@ -27,14 +27,14 @@ UltraMegalopolis_ReconHQ_EventScript_Briefing::
 	msgbox UltraMegalopolis_ReconHQ_Text_Zossie3, MSGBOX_DEFAULT
 	giveitem ITEM_POKE_BALL, 5
 	msgbox UltraMegalopolis_ReconHQ_Text_Zossie4, MSGBOX_DEFAULT
-	setvar VAR_ULTRA_STORY, 4
+	setvar VAR_ULTRA_STORY, 7
 	releaseall
 	end
 
 UltraMegalopolis_ReconHQ_EventScript_Desk::
 	lock
 	faceplayer
-	goto_if_ge VAR_ULTRA_STORY, 4, UltraMegalopolis_ReconHQ_EventScript_DeskLater
+	goto_if_ge VAR_ULTRA_STORY, 7, UltraMegalopolis_ReconHQ_EventScript_DeskLater
 	msgbox UltraMegalopolis_ReconHQ_Text_DeskEarly, MSGBOX_DEFAULT
 	release
 	end
@@ -55,7 +55,8 @@ UltraMegalopolis_ReconHQ_Movement_Up3:
 	step_end
 
 UltraMegalopolis_ReconHQ_Text_Zossie1:
-	.string "ZOSSIE: {PLAYER}! DULSE radioed in.\p"
+	.string "ZOSSIE: {PLAYER}! You passed!\n"
+	.string "DULSE radioed in.\p"
 	.string "A wild creature slipped through\n"
 	.string "the gate during the blackout,\l"
 	.string "and a recruit fought it off?\p"

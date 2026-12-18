@@ -54,9 +54,9 @@
 #define FLAG_ULTRA_BLACKOUT_DRILL_DONE    0x20 // Ultra Space: blackout drill finished
 #define FLAG_ULTRA_SHADOW_SEEN    0x21 // Ultra Space: saw the figure in the alley
 #define FLAG_ULTRA_BIODOME_OPEN    0x22 // Ultra Space: Biodome keeper let you in
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
+#define FLAG_ULTRA_RELAY_WEST    0x23 // Ultra Space: exam relay
+#define FLAG_ULTRA_RELAY_EAST    0x24 // Ultra Space: exam relay
+#define FLAG_ULTRA_RELAY_SOUTH    0x25 // Ultra Space: exam relay
 #define FLAG_UNUSED_0x026    0x26 // Unused Flag
 #define FLAG_UNUSED_0x027    0x27 // Unused Flag
 #define FLAG_UNUSED_0x028    0x28 // Unused Flag
