@@ -138,7 +138,9 @@
     "UltraMegalopolis_RiftHub",
     "UltraMegalopolis_ReconHQ",
     "UltraMegalopolis_Apartment",
-    "UltraMegalopolis_Flashback"
+    "UltraMegalopolis_Flashback",
+    "UltraMegalopolis_PenumbraCell",
+    "UltraMegalopolis_PenumbraLab"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

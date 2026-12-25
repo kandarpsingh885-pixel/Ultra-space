@@ -57,10 +57,10 @@
 #define FLAG_ULTRA_RELAY_WEST    0x23 // Ultra Space: exam relay
 #define FLAG_ULTRA_RELAY_EAST    0x24 // Ultra Space: exam relay
 #define FLAG_ULTRA_RELAY_SOUTH    0x25 // Ultra Space: exam relay
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
+#define FLAG_ULTRA_NO_WHITEOUT    0x26 // Ultra Space: no white-out during the opening
+#define FLAG_ULTRA_LAB_GRUNTS_GONE    0x27 // Ultra Space
+#define FLAG_ULTRA_NOVA_GONE    0x28 // Ultra Space
+#define FLAG_ULTRA_RESCUER_GONE    0x29 // Ultra Space
 #define FLAG_UNUSED_0x02A    0x2A // Unused Flag
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag

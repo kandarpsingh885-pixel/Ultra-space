@@ -30,7 +30,7 @@ UltraMegalopolis_Flashback_EventScript_Memory::
 	closemessage
 	setvar VAR_ULTRA_STORY, 1
 	fadescreen FADE_TO_BLACK
-	warpsilent MAP_ULTRA_MEGALOPOLIS_APARTMENT, 7, 2
+	warpsilent MAP_ULTRA_MEGALOPOLIS_PENUMBRA_CELL, 6, 6
 	waitstate
 	releaseall
 	end

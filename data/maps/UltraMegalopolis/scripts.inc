@@ -3,14 +3,15 @@ UltraMegalopolis_MapScripts::
 	.byte 0
 
 UltraMegalopolis_OnFrame:
-	map_script_2 VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_AfterRift
+	map_script_2 VAR_ULTRA_STORY, 3, UltraMegalopolis_EventScript_Emerge
+	map_script_2 VAR_ULTRA_STORY, 7, UltraMegalopolis_EventScript_AfterRift
 	.2byte 0
 
 @ ---------------- Blackout drill (darkness circle until power is restored)
 UltraMegalopolis_EventScript_DrillPanel::
 	lockall
 	goto_if_set FLAG_ULTRA_BLACKOUT_DRILL_DONE, UltraMegalopolis_EventScript_DrillPanelDone
-	goto_if_lt VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_DrillPanelLocked
+	goto_if_lt VAR_ULTRA_STORY, 7, UltraMegalopolis_EventScript_DrillPanelLocked
 	msgbox UltraMegalopolis_Text_DrillPanel, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, UltraMegalopolis_EventScript_DrillPanelEnd
 	setflag FLAG_ULTRA_BLACKOUT_DRILL_DONE
@@ -54,15 +55,14 @@ UltraMegalopolis_EventScript_RiftEvent::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_FaceLeft
 	waitmovement 0
-	msgbox UltraMegalopolis_Text_DulseCatch, MSGBOX_DEFAULT
+	msgbox UltraMegalopolis_Text_DulseRiftFight, MSGBOX_DEFAULT
 	closemessage
-	setflag FLAG_SYS_POKEMON_GET
-	fadescreen FADE_TO_BLACK
-	special ChooseStarter
+	setwildbattle SPECIES_SOLOSIS, 6
+	dowildbattle
 	msgbox UltraMegalopolis_Text_DulseAfterBattle, MSGBOX_DEFAULT
 	special HealPlayerParty
 	setflag FLAG_ULTRA_BLACKOUT_DRILL_DONE
-	setvar VAR_ULTRA_STORY, 5
+	setvar VAR_ULTRA_STORY, 7
 	msgbox UltraMegalopolis_Text_DulsePower, MSGBOX_DEFAULT
 	closemessage
 	warp MAP_ULTRA_MEGALOPOLIS, 20, 14
@@ -75,15 +75,15 @@ UltraMegalopolis_EventScript_AfterRift::
 	applymovement LOCALID_DULSE, UltraMegalopolis_Movement_Exclaim
 	waitmovement 0
 	msgbox UltraMegalopolis_Text_DulseReport, MSGBOX_DEFAULT
-	setvar VAR_ULTRA_STORY, 6
+	setvar VAR_ULTRA_STORY, 8
 	releaseall
 	end
 
 UltraMegalopolis_EventScript_Dulse::
 	lock
 	faceplayer
-	goto_if_ge VAR_ULTRA_STORY, 7, UltraMegalopolis_EventScript_DulseLater
-	goto_if_lt VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_DulseExam
+	goto_if_ge VAR_ULTRA_STORY, 9, UltraMegalopolis_EventScript_DulseLater
+	goto_if_lt VAR_ULTRA_STORY, 7, UltraMegalopolis_EventScript_DulseExam
 	msgbox UltraMegalopolis_Text_DulseReport, MSGBOX_DEFAULT
 	release
 	end
@@ -122,7 +122,7 @@ UltraMegalopolis_EventScript_ExamBriefing::
 	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_FaceLeft
 	waitmovement 0
 	msgbox UltraMegalopolis_Text_DulseBriefing, MSGBOX_DEFAULT
-	setvar VAR_ULTRA_STORY, 3
+	setvar VAR_ULTRA_STORY, 5
 	releaseall
 	end
 
@@ -150,6 +150,7 @@ UltraMegalopolis_EventScript_RelayEast::
 
 UltraMegalopolis_EventScript_RelaySouth::
 	lockall
+	goto_if_unset FLAG_ULTRA_NOVA_GONE, UltraMegalopolis_EventScript_NovaBattle
 	goto_if_set FLAG_ULTRA_RELAY_SOUTH, UltraMegalopolis_EventScript_RelayAlready
 	msgbox UltraMegalopolis_Text_RelaySouth, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, UltraMegalopolis_EventScript_RelayLeave
@@ -161,12 +162,11 @@ UltraMegalopolis_EventScript_RelaySouth::
 
 UltraMegalopolis_EventScript_RelayCheck::
 	goto_if_unset FLAG_ULTRA_RELAY_WEST, UltraMegalopolis_EventScript_RelayMore
-	goto_if_unset FLAG_ULTRA_RELAY_EAST, UltraMegalopolis_EventScript_RelayMore
 	goto_if_unset FLAG_ULTRA_RELAY_SOUTH, UltraMegalopolis_EventScript_RelayMore
 	playse SE_SUCCESS
 	waitse
 	msgbox UltraMegalopolis_Text_RelaysAll, MSGBOX_DEFAULT
-	setvar VAR_ULTRA_STORY, 4
+	setvar VAR_ULTRA_STORY, 6
 	releaseall
 	end
 
@@ -224,19 +224,78 @@ UltraMegalopolis_EventScript_WestOldManLit::
 	release
 	end
 
+@ ---------------- OPENING: out of the hatch
+UltraMegalopolis_EventScript_Emerge::
+	lockall
+	msgbox UltraMegalopolis_Text_Hatch, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, UltraMegalopolis_Movement_FaceDownP
+	waitmovement 0
+	applymovement LOCALID_ULTRA_SHADOW, UltraMegalopolis_Movement_Exclaim
+	waitmovement 0
+	msgbox UltraMegalopolis_Text_ShadowHatch, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_ULTRA_SHADOW
+	setflag FLAG_ULTRA_SHADOW_SEEN
+	fadescreen FADE_FROM_BLACK
+	playse SE_PIN
+	msgbox UltraMegalopolis_Text_DulseRadio, MSGBOX_DEFAULT
+	setvar VAR_ULTRA_STORY, 4
+	releaseall
+	end
+
+UltraMegalopolis_Movement_FaceDownP:
+	face_down
+	step_end
+
+@ ---------------- OPENING: the rival recruit at the SOUTH gate
+UltraMegalopolis_EventScript_Nova::
+	lockall
+	goto_if_lt VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_NovaEarly
+	goto UltraMegalopolis_EventScript_NovaBattle
+
+UltraMegalopolis_EventScript_NovaEarly::
+	faceplayer
+	msgbox UltraMegalopolis_Text_NovaEarly, MSGBOX_DEFAULT
+	releaseall
+	end
+
+UltraMegalopolis_EventScript_NovaBattle::
+	applymovement LOCALID_NOVA, UltraMegalopolis_Movement_Exclaim
+	waitmovement 0
+	msgbox UltraMegalopolis_Text_NovaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_MUDKIP, UltraMegalopolis_Text_NovaDefeat
+	special HealPlayerParty
+	msgbox UltraMegalopolis_Text_NovaAfter, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_NOVA, UltraMegalopolis_Movement_NovaLeave
+	waitmovement 0
+	removeobject LOCALID_NOVA
+	setflag FLAG_ULTRA_NOVA_GONE
+	releaseall
+	end
+
+UltraMegalopolis_Movement_NovaLeave:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
 @ ---------------- Sealed districts
 UltraMegalopolis_EventScript_SealedWest::
-	goto_if_eq VAR_ULTRA_STORY, 3, UltraMegalopolis_EventScript_RelayWest
+	goto_if_eq VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_RelayWest
 	msgbox UltraMegalopolis_Text_SealedWest, MSGBOX_SIGN
 	end
 
 UltraMegalopolis_EventScript_SealedEast::
-	goto_if_eq VAR_ULTRA_STORY, 3, UltraMegalopolis_EventScript_RelayEast
 	msgbox UltraMegalopolis_Text_SealedEast, MSGBOX_SIGN
 	end
 
 UltraMegalopolis_EventScript_SealedSouth::
-	goto_if_eq VAR_ULTRA_STORY, 3, UltraMegalopolis_EventScript_RelaySouth
+	goto_if_eq VAR_ULTRA_STORY, 5, UltraMegalopolis_EventScript_RelaySouth
 	msgbox UltraMegalopolis_Text_SealedSouth, MSGBOX_SIGN
 	end
 
@@ -466,27 +525,24 @@ UltraMegalopolis_Text_DulseLater:
 	.string "through. Until then, train hard.$"
 
 UltraMegalopolis_Text_DulseBriefing:
-	.string "DULSE: There you are, recruit.\n"
-	.string "Welcome to your RECON EXAM.\p"
-	.string "The blackout cut power to the\n"
-	.string "three district gates.\p"
-	.string "WEST, EAST and SOUTH. Each gate\n"
-	.string "has a dead POWER RELAY.\p"
-	.string "Find them in the dark and bring\n"
-	.string "them back online.\p"
-	.string "No partner. No light. Just you.\p"
-	.string "Out there, that's how it is on\n"
-	.string "most worlds. Get used to it.\p"
-	.string "Report back here when all three\n"
-	.string "relays are running. Go!$"
+	.string "DULSE: You made it. Barely.\p"
+	.string "PENUMBRA? We'll deal with that\n"
+	.string "later. Right now, this exam is\l"
+	.string "the only thing keeping you in\l"
+	.string "the RECON SQUAD.\p"
+	.string "The blackout killed the power\n"
+	.string "relays at two district gates:\l"
+	.string "WEST and SOUTH.\p"
+	.string "Get them back online, then\n"
+	.string "report back here. Move!$"
 
 UltraMegalopolis_Text_DulseExamReminder:
-	.string "DULSE: Three relays, recruit.\n"
-	.string "WEST, EAST and SOUTH gates.\p"
+	.string "DULSE: Two relays, recruit.\n"
+	.string "The WEST gate and the SOUTH gate.\p"
 	.string "Then report back to me.$"
 
 UltraMegalopolis_Text_DulseExamDone:
-	.string "DULSE: All three relays online.\n"
+	.string "DULSE: Both relays online.\n"
 	.string "Not bad, {PLAYER}. Not bad at all.\p"
 	.string "Linking them to the SPIRE now.\n"
 	.string "Stand clear of the--$"
@@ -575,3 +631,59 @@ UltraMegalopolis_Text_WestOldManLit:
 	.string "Light again. For now.\p"
 	.string "Your father used to fix those\n"
 	.string "relays too, you know. Fine man.$"
+
+UltraMegalopolis_Text_DulseRiftFight:
+	.string "DULSE: Something's coming\n"
+	.string "through! Recruit, that partner\l"
+	.string "of yours. Use it!\p"
+	.string "Hold it off while I reroute\n"
+	.string "the panel!$"
+
+UltraMegalopolis_Text_Hatch:
+	.string "You push open a rusted maintenance\n"
+	.string "hatch and climb out...\p"
+	.string "The LOWER WARD. And it's pitch\n"
+	.string "black. The BLACKOUT DRILL has\l"
+	.string "already started.$"
+
+UltraMegalopolis_Text_ShadowHatch:
+	.string "???: ...You made it out.\n"
+	.string "Good.\p"
+	.string "Remember what you heard down\n"
+	.string "there. Trust no one.$"
+
+UltraMegalopolis_Text_DulseRadio:
+	.string "*Bzzt* DULSE: {PLAYER}?! Is that\n"
+	.string "you on the tracker?\p"
+	.string "Where have you BEEN? Your mother\n"
+	.string "has searched half the city!\p"
+	.string "...PENUMBRA? Under the LOWER WARD?\p"
+	.string "...Tell me everything later.\n"
+	.string "Your exam is still on.\p"
+	.string "Get to the SPIRE DECK. Now.$"
+
+UltraMegalopolis_Text_NovaEarly:
+	.string "NOVA: Hmph. The famous Vane's\n"
+	.string "kid. Finally decided to show up?\p"
+	.string "Go report to DULSE. I'll be\n"
+	.string "waiting right here.$"
+
+UltraMegalopolis_Text_NovaIntro:
+	.string "NOVA: Took you long enough,\n"
+	.string "recruit.\p"
+	.string "I'm NOVA. Top of the Recon class.\n"
+	.string "Two years running.\p"
+	.string "Everyone says you'll be special\n"
+	.string "because of your father.\p"
+	.string "Prove it. Winner takes\n"
+	.string "this relay!$"
+
+UltraMegalopolis_Text_NovaDefeat:
+	.string "NOVA: ...Tch. Beginner's luck.$"
+
+UltraMegalopolis_Text_NovaAfter:
+	.string "NOVA: Fine. The relay's yours.\p"
+	.string "But don't get comfortable,\n"
+	.string "{PLAYER}. Top rank is MINE.\p"
+	.string "See you on the other side\n"
+	.string "of the rift.$"

@@ -1744,3 +1744,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/UltraMegalopolis_ReconHQ/scripts.inc"
 	.include "data/maps/UltraMegalopolis_Apartment/scripts.inc"
 	.include "data/maps/UltraMegalopolis_Flashback/scripts.inc"
+	.include "data/maps/UltraMegalopolis_PenumbraCell/scripts.inc"
+	.include "data/maps/UltraMegalopolis_PenumbraLab/scripts.inc"
