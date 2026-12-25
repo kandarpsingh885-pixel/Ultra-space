@@ -653,7 +653,7 @@ UltraMegalopolis_Text_ShadowHatch:
 	.string "there. Trust no one.$"
 
 UltraMegalopolis_Text_DulseRadio:
-	.string "*Bzzt* DULSE: {PLAYER}?! Is that\n"
+	.string "BZZT... DULSE: {PLAYER}?! Is that\n"
 	.string "you on the tracker?\p"
 	.string "Where have you BEEN? Your mother\n"
 	.string "has searched half the city!\p"
